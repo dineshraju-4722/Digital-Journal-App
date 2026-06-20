@@ -1,4 +1,4 @@
-package com.digital_journal_app.backend.exception;
+package com.digital_journal_app.backend.exceptions;
 
 public class ResourceNotFoundException extends RuntimeException {
     private String resourceName;

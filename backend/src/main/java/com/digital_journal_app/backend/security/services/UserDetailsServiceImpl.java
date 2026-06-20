@@ -1,6 +1,5 @@
 package com.digital_journal_app.backend.security.services;
 
-import com.digital_journal_app.backend.exception.ResourceNotFoundException;
 import com.digital_journal_app.backend.model.User;
 import com.digital_journal_app.backend.repositories.UserRepository;
 import jakarta.transaction.Transactional;

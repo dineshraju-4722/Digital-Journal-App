@@ -1,4 +1,4 @@
-package com.digital_journal_app.backend.exception;
+package com.digital_journal_app.backend.exceptions;
 
 import com.digital_journal_app.backend.payload.APIResponse;
 import org.springframework.http.HttpStatus;

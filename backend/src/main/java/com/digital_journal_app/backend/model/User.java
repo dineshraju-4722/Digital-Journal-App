@@ -10,6 +10,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
 @Entity
@@ -40,6 +41,9 @@ public class User {
     @NotBlank
     @Size(min = 3, max=500)
     private String password;
+
+    @OneToMany(mappedBy = "user")
+    private List<JournalEntry> journalEntries;
 
     @Getter
     @Setter
