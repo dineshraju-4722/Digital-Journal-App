@@ -42,4 +42,15 @@ public class JournalEntry {
     @JoinColumn(name = "user_id")
     private User user;
 
+    @PrePersist
+    public void prePersist(){
+        this.createdTime=LocalDateTime.now();
+        this.updateTime=LocalDateTime.now();
+    }
+
+    @PreUpdate
+    public  void preUpdate(){
+        this.updateTime=LocalDateTime.now();
+    }
+
 }
