@@ -21,8 +21,6 @@ public class Category {
 
     private String categoryName;
 
-    private String content;
-
     @OneToMany(mappedBy = "category")
     private List<JournalEntry> journalEntriesList;
 
