@@ -12,6 +12,10 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api")
+@CrossOrigin(
+        originPatterns = "*",
+        allowCredentials = "true"
+)
 public class JounalEntryController {
 
 
@@ -30,6 +34,8 @@ public class JounalEntryController {
         List<JournalEntryResponseDTO> journalEntries = journalEntryService.getJournalEntriesByUser();
         return new ResponseEntity<>(journalEntries, HttpStatus.OK);
     }
+
+
 
     @PutMapping("/journal-entry/{id}")
     public ResponseEntity<JournalEntryResponseDTO> updateJournalEntry(@PathVariable Long id, @RequestBody JournalEntryRequestDTO journalEntryRequestDTO) {

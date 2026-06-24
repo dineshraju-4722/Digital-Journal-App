@@ -1,6 +1,7 @@
 package com.digital_journal_app.backend.controller;
 
 import com.digital_journal_app.backend.payload.CategoryDTO;
+import com.digital_journal_app.backend.payload.DifficultyLevelDTO;
 import com.digital_journal_app.backend.service.CategoryService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -11,6 +12,10 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/api")
+@CrossOrigin(
+        originPatterns = "*",
+        allowCredentials = "true"
+)
 public class CategoryController {
 
     @Autowired
@@ -27,5 +32,13 @@ public class CategoryController {
         List<CategoryDTO> categories = categoryService.getAllCategories();
         return new ResponseEntity<>(categories, HttpStatus.OK);
     }
+
+
+            @GetMapping("/difficultylevels")
+    public ResponseEntity<List<DifficultyLevelDTO>> getAllDifficultyLevels() {
+        List<DifficultyLevelDTO> difficultyLevels = categoryService.getAllDifficultyLevels();
+        return new ResponseEntity<>(difficultyLevels, HttpStatus.OK);
+    }
+    
     
 }
