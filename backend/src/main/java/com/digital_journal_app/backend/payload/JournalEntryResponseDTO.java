@@ -19,4 +19,6 @@ public class JournalEntryResponseDTO {
     private Boolean isFavourite;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
+    private Long categoryId;
+    private Long difficultyLevelId;
 }

@@ -12,6 +12,7 @@ import com.digital_journal_app.backend.repositories.DifficultyLevelRepository;
 import com.digital_journal_app.backend.repositories.JournalEntryRepository;
 import com.digital_journal_app.backend.repositories.UserRepository;
 import com.digital_journal_app.backend.util.AuthUtil;
+import lombok.NonNull;
 import org.modelmapper.ModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -85,12 +86,15 @@ public class JournalEntryServiceImpl implements  JournalEntryService {
                 .collect(Collectors.toList());
     }
 
+    @NonNull
     private JournalEntryResponseDTO convertToDTO(JournalEntry journalEntry) {
         JournalEntryResponseDTO journalEntryResponseDTO = modelMapper.map(journalEntry, JournalEntryResponseDTO.class);
         journalEntryResponseDTO.setCategoryName(journalEntry.getCategory().getCategoryName());
         journalEntryResponseDTO.setDifficultyLevelName(journalEntry.getDifficultyLevel().getDifficultyLevelName());
         journalEntryResponseDTO.setCreatedAt(journalEntry.getCreatedTime());
         journalEntryResponseDTO.setUpdatedAt(journalEntry.getUpdateTime());
+       journalEntryResponseDTO.setCategoryId(journalEntry.getCategory().getCategoryId());
+       journalEntryResponseDTO.setDifficultyLevelId(journalEntry.getDifficultyLevel().getDifficultyLevelId());
         return journalEntryResponseDTO;
     }
 
